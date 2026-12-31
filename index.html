@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#03060c" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>2026 → 2027 · A Year in Motion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CdfAxV8S.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ck9gFCqZ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas" aria-label="Interactive 2026 to 2027 New Year particle and memory gallery"></canvas>
+
+      <!-- Subtle loading veil -->
+      <div id="loader" class="loader" aria-live="polite">
+        <div class="loader-ring"></div>
+        <div class="loader-year">2026 <span class="loader-arrow">→</span> 2027</div>
+        <div class="loader-sub">Gathering 34 moments…</div>
+      </div>
+
+      <!-- Minimal Tap-to-Start camera-first gate (just like nungyeol, ultra-clean!) -->
+      <div id="start-veil" class="start-veil" role="dialog" aria-label="Enter 2026 to 2027 experience">
+        <button id="btn-start" class="start-btn">
+          <span class="start-ring"></span>
+          <span class="start-text">Tap to Start</span>
+        </button>
+        <div class="start-note">Allow camera to move particles with your hand · Touch works too</div>
+      </div>
+
+      <!-- Whisper top-left brand -->
+      <header class="hud-top-left" id="hud-brand">
+        <div class="brand-line">
+          <span class="brand-dot" id="state-dot"></span>
+          <span class="brand-year" id="brand-year">2026</span>
+          <span class="brand-sep">→</span>
+          <span class="brand-next" id="brand-next">2027</span>
+        </div>
+        <div class="brand-sub" id="brand-sub">Manoj Kamminana · Year in Motion</div>
+      </header>
+
+      <!-- Minimal top-right utility buttons -->
+      <div class="hud-top-right">
+        <button id="btn-fireworks" class="icon-btn" title="Launch fireworks (F)" aria-label="Launch fireworks">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+        </button>
+        <button id="btn-help" class="icon-btn" title="Controls & gestures (?)" aria-label="Controls guide" aria-expanded="false">
+          <span class="icon-glyph">?</span>
+        </button>
+        <button id="btn-fullscreen" class="icon-btn" title="Fullscreen" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Subtle poetic chapter caption (auto-updates per mode / Auto-Play beat) -->
+      <div class="stage-caption" id="stage-caption" aria-live="polite">
+        <div class="caption-eyebrow" id="caption-eyebrow">JANUARY — DECEMBER · 30 MOMENTS + 4 MILESTONES</div>
+        <div class="caption-title" id="caption-title">Hold space or canvas to enter 2027</div>
+      </div>
+
+      <!-- Countdown overlay for dramatic Auto-Play 3-2-1 transition -->
+      <div id="countdown-overlay" class="countdown-overlay hidden" aria-hidden="true">
+        <span id="countdown-number" class="countdown-number">3</span>
+      </div>
+
+      <!-- Pointer/Hold radial charge ring (follows cursor or hand during hold-to-morph) -->
+      <div id="charge-ring" class="charge-ring hidden" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="80" height="80">
+          <circle class="charge-bg" cx="40" cy="40" r="34" />
+          <circle id="charge-arc" class="charge-arc" cx="40" cy="40" r="34" />
+        </svg>
+        <span id="charge-label" class="charge-label">2027</span>
+      </div>
+
+      <!-- Hand cursor glow (shown only when webcam hand tracking is active) -->
+      <div id="hand-cursor" class="hand-cursor hidden" aria-hidden="true"></div>
+
+      <!-- Mini ghost webcam + skeleton HUD when Hand tracking is enabled -->
+      <aside id="hand-hud" class="hand-hud hidden" aria-label="Hand tracking status">
+        <div class="hand-preview-wrap">
+          <video id="hand-video" autoplay playsinline muted></video>
+          <canvas id="hand-overlay" width="160" height="120"></canvas>
+        </div>
+        <div class="hand-meta">
+          <span class="hand-pill" id="hand-gesture-label">Starting camera…</span>
+          <span class="hand-sub" id="hand-gesture-hint">Open palm · Fist · Pinch · ✌</span>
+        </div>
+      </aside>
+
+      <!-- Help popover -->
+      <div id="help-popover" class="help-popover hidden" role="dialog" aria-label="Controls and gestures">
+        <div class="help-head">
+          <span>Controls &amp; Gestures</span>
+          <button id="help-close" class="help-close" aria-label="Close help">×</button>
+        </div>
+        <div class="help-grid">
+          <div class="help-section">
+            <h4>Mouse &amp; Touch</h4>
+            <ul>
+              <li><strong>Move</strong> — Steer comet trail &amp; parallax</li>
+              <li><strong>Click sky</strong> — Launch radial starburst</li>
+              <li><strong>Press &amp; hold sky</strong> — Morph <code>2026 ↔ 2027</code></li>
+              <li><strong>Drag left / right</strong> — Spin the 3D year</li>
+              <li><strong>Scroll</strong> — Zoom smoothly</li>
+              <li><strong>Click any photo</strong> — Open full HD memory</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h4>Webcam Hand (click Hand)</h4>
+            <ul>
+              <li><strong>Open palm / Index</strong> — Guide comet &amp; tilt</li>
+              <li><strong>Swipe ← / →</strong> — Spin months</li>
+              <li><strong>Closed fist (hold 1s)</strong> — Morph <code>2026 ↔ 2027</code></li>
+              <li><strong>Pinch (thumb+index)</strong> — Open focused photo</li>
+              <li><strong>Peace sign (✌)</strong> — Twin firework volley</li>
+            </ul>
+          </div>
+        </div>
+        <div class="help-keys">
+          <span><kbd>Space</kbd> 2026 ↔ 2027</span>
+          <span><kbd>1</kbd>–<kbd>4</kbd> Modes</span>
+          <span><kbd>A</kbd> Auto-Play</span>
+          <span><kbd>F</kbd> Fireworks</span>
+          <span><kbd>H</kbd> Hand</span>
+          <span><kbd>M</kbd> Music</span>
+        </div>
+      </div>
+
+      <!-- Ultra-minimal floating pill (default view: zero clutter!) -->
+      <div class="mini-bar" id="mini-bar" aria-label="Quick controls">
+        <button class="mini-btn mini-year" id="btn-mini-morph" title="Flip 2026 → 2027">2027</button>
+        <button class="mini-btn" id="btn-mini-cycle" title="Next view (Orbit / 12 Months / Wrapped / 2027)" aria-label="Next view">↻</button>
+        <button class="mini-btn" id="btn-mini-music" title="Toggle music" aria-label="Toggle music">♫</button>
+        <button class="mini-btn" id="btn-mini-more" title="More options" aria-label="More options" aria-expanded="false">•••</button>
+      </div>
+
+      <!-- Bottom-center full control dock (hidden until ••• tapped so screen stays pure!) -->
+      <nav class="dock dock-collapsed" id="dock" aria-label="Scene modes and controls">
+        <div class="dock-group dock-modes">
+          <button class="dock-btn active" data-mode="orbit" title="Single-frame 3D orbital year (1)">Orbit</button>
+          <button class="dock-btn" data-mode="months" title="12-month single-frame mosaic (2)">12 Months</button>
+          <button class="dock-btn" data-mode="wrapped" title="2026 Wrapped Milestones (3)">Wrapped</button>
+          <button class="dock-btn" data-mode="finale" title="2026 → 2027 Finale (4)">2027</button>
+        </div>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <div class="dock-group dock-actions">
+          <button class="dock-btn dock-icon-text" id="btn-auto" title="Auto-play cinematic tour (A)" aria-pressed="false">
+            <span class="dot-live"></span> Auto
+          </button>
+          <button class="dock-btn dock-icon-text" id="btn-hand" title="Enable webcam hand tracking (H)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+            Hand
+          </button>
+          <button class="dock-btn dock-music" id="btn-music" title="Ambient New Year audio (M)" aria-pressed="false" aria-label="Toggle ambient music">
+            <span id="music-glyph">♫</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Month scrubber strip (shown cleanly only in Orbit / Months / Finale when hovering bottom) -->
+      <div class="month-strip" id="month-strip" aria-label="Jump to month"></div>
+
+      <!-- Focused HD Memory Lightbox (uncropped full photo view) -->
+      <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Memory viewer">
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous memory">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next memory">›</button>
+        <figure class="lightbox-card" id="lightbox-card">
+          <div class="lightbox-media-wrap">
+            <img id="lightbox-img" src="" alt="" />
+          </div>
+          <figcaption class="lightbox-caption">
+            <div class="lightbox-tag-row">
+              <span class="lightbox-pill" id="lightbox-pill">JAN</span>
+              <span class="lightbox-counter" id="lightbox-counter">1 / 34</span>
+            </div>
+            <div class="lightbox-title" id="lightbox-title">January Moment</div>
+            <div class="lightbox-subtitle" id="lightbox-subtitle"></div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Toast message -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Graceful WebGL fallback -->
+      <noscript>Please enable JavaScript to view the 2026 → 2027 New Year experience.</noscript>
+    </div>
+
+  </body>
+</html>
